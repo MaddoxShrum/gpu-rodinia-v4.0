@@ -105,8 +105,8 @@ void runTest( int argc, char** argv)
     }
 	
 	if(atoi(argv[1])%16!=0){
-	fprintf(stderr,"The dimension values must be a multiple of 16\n");
-	exit(1);
+		fprintf(stderr,"The dimension values must be a multiple of 16\n");
+		exit(1);
 	}
 	
 

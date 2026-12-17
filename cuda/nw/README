@@ -10,3 +10,8 @@ RD_WG_SIZE_0 or RD_WG_SIZE_0_0
 USAGE:
 make clean
 make KERNEL_DIM="-DRD_WG_SIZE_0=16"
+
+The warp-shuffle variant can be built with:
+make optimized KERNEL_DIM="-DRD_WG_SIZE_0=16"
+Its tile size must fit in one warp (BLOCK_SIZE <= 32), and it requires a GPU
+with compute capability 3.0 or newer.

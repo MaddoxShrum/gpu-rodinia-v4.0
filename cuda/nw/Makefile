@@ -11,6 +11,9 @@ EXE = needle
 release: $(SRC)
 	$(CC) ${KERNEL_DIM} $(SRC) -o $(EXE) -I$(INCLUDE) -L$(CUDA_LIB_DIR) 
 
+optimized: needle_optimized.cu needle_kernel_optimized.cu
+	$(CC) ${KERNEL_DIM} needle_optimized.cu -o needle_optimized -I$(INCLUDE) -L$(CUDA_LIB_DIR)
+
 clang: $(SRC)
 	clang++ $(SRC) -o $(EXE) -I../util --cuda-gpu-arch=sm_20 \
 		-L/usr/local/cuda/lib64 -lcudart_static -ldl -lrt -pthread -DTIMING
@@ -25,4 +28,4 @@ debugenum: $(SRC)
 	$(CC) ${KERNEL_DIM} -g -deviceemu $(SRC) -o $(EXE) -I$(INCLUDE) -L$(CUDA_LIB_DIR) 
 
 clean: $(SRC)
-	rm -f $(EXE) $(EXE).linkinfo result.txt
+	rm -f $(EXE) $(EXE).linkinfo needle_optimized result.txt
